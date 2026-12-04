@@ -13,9 +13,10 @@ Projeto de Extensão da disciplina Programação Orientada a Objetos II (UNIFAN,
 | Tela | O que faz |
 |---|---|
 | Início | Agendamentos do dia, quantidade de clientes cadastradas, recompensas liberadas e próximos horários. Dá para concluir ou cancelar um horário do dia ali mesmo. |
-| Agendamentos | Marca horário: cliente, um ou mais serviços, data e hora. Lista com busca por nome e filtros (hoje, próximos, anteriores, todos; e por situação). Concluir, cancelar, reabrir, editar e excluir. |
+| Agendamentos | Marca horário: cliente, profissional, um ou mais serviços, data e hora. Avisa se a profissional ou a cliente já tem horário nesse momento. Lista com busca por nome e filtros (hoje, próximos, anteriores, todos; por situação e por profissional). Concluir, cancelar, reabrir, editar e excluir. |
 | Clientes | Cadastro com nome e telefone. Busca por nome ou telefone, filtro de quem já tem recompensa. Atalhos para agendar, ver pontos e ver histórico. |
 | Fidelidade | Pontos de cada cliente com barra de progresso. Registrar 1 ponto, registrar o uso da recompensa e apagar um registro feito por engano. |
+| Profissionais | Quem atende no salão (nome e especialidade). Incluir, alterar e excluir. Cada agendamento é de uma profissional. |
 | Histórico | Por cliente: serviços que já fez (quantas vezes e quando), todos os agendamentos (anteriores e futuros) e todos os pontos e recompensas. |
 | Serviços | Lista de serviços e preços que aparecem no agendamento. Incluir, alterar e excluir. |
 
@@ -39,10 +40,10 @@ da lista; na janela estreita o menu vira um botão no topo e as partes ficam uma
 | Exceções com mensagem clara | `exception/*` (`RegraNegocioException`, `ErroPersistenciaException`) e `controller/Alertas` |
 | Camadas MVC com DAO | `model`, `dao`, `service`, `controller` e `view` (FXML em `src/main/resources/view`) |
 | FXML, TableView, busca, filtro, validação, navegação | Todas as telas em FXML; `service/Validacao`; menu em `PrincipalController` |
-| JPA: 4 ou mais entidades | `Cliente`, `Servico`, `Agendamento`, `MovimentoFidelidade` (+ `PontoFidelidade` e `ResgateRecompensa`) |
-| 1:N, N:N e herança mapeada | 1:N `Cliente` → `Agendamento` e `Cliente` → `MovimentoFidelidade`; N:N `Agendamento` ↔ `Servico`; herança `SINGLE_TABLE` em `MovimentoFidelidade` |
-| CRUD completo | Clientes, Agendamentos, Serviços e registros de fidelidade |
-| 2 ou mais consultas JPQL com relatório | `dao/RelatorioDao`: serviços realizados por cliente (tela Histórico) e resumo do dia por situação (tela Início). Também em `AgendamentoDao` (agenda do dia, próximos horários, conflito de horário). |
+| JPA: 4 ou mais entidades | `Cliente`, `Profissional`, `Servico`, `Agendamento`, `MovimentoFidelidade` (+ `PontoFidelidade` e `ResgateRecompensa`) |
+| 1:N, N:N e herança mapeada | 1:N `Cliente` → `Agendamento`, `Profissional` → `Agendamento` e `Cliente` → `MovimentoFidelidade`; N:N `Agendamento` ↔ `Servico`; herança `SINGLE_TABLE` em `MovimentoFidelidade` |
+| CRUD completo | Clientes, Profissionais, Agendamentos, Serviços e registros de fidelidade |
+| 2 ou mais consultas JPQL com relatório | `dao/RelatorioDao`: serviços realizados por cliente (tela Histórico) e resumo do dia por situação (tela Início). Também em `AgendamentoDao` (agenda do dia, próximos horários, conflito de horário por profissional e por cliente). |
 | Banco embarcado | H2 na pasta `dados` ao lado do programa |
 | Executável | `gerar-executavel.bat` gera `target/agenda-salao-1.0.0.jar` |
 | Cópia de segurança | `service/BackupService`: automática ao abrir e ao fechar, e botão "Fazer backup agora". Fica na pasta `backups` (guarda as 20 mais recentes). |

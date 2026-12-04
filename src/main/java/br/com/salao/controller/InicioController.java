@@ -39,7 +39,7 @@ public class InicioController implements ControladorFilho {
     @FXML private Label lblProximo, lblProximoDetalhe;
     @FXML private TableView<Agendamento> tabelaHoje;
     @FXML private TableColumn<Agendamento, LocalDateTime> colHora;
-    @FXML private TableColumn<Agendamento, String> colCliente, colServicos;
+    @FXML private TableColumn<Agendamento, String> colCliente, colProfissional, colServicos;
     @FXML private TableColumn<Agendamento, StatusAgendamento> colStatus;
     @FXML private ListView<Agendamento> listaProximos;
 
@@ -55,6 +55,7 @@ public class InicioController implements ControladorFilho {
         colHora.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getDataHora()));
         Formatos.formatarColuna(colHora, Formatos.HORA);
         colCliente.setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().getCliente().getNome()));
+        colProfissional.setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().getNomeProfissional()));
         colServicos.setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().getDescricaoServicos()));
         colStatus.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getStatus()));
         Celulas.etiquetaStatus(colStatus);
@@ -74,7 +75,8 @@ public class InicioController implements ControladorFilho {
                 quando.setMinWidth(70);
                 Label nome = new Label(a.getCliente().getNome());
                 nome.getStyleClass().add("proximo-nome");
-                Label servicos = new Label(a.getDescricaoServicos());
+                Label servicos = new Label(a.getDescricaoServicos()
+                        + (a.getProfissional() == null ? "" : "  ·  com " + a.getNomeProfissional()));
                 servicos.getStyleClass().add("proximo-servicos");
                 servicos.setWrapText(true);
                 HBox linha = new HBox(12, quando, new VBox(2, nome, servicos));

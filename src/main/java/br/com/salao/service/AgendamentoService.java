@@ -3,9 +3,11 @@ package br.com.salao.service;
 import br.com.salao.dao.AgendamentoDao;
 import br.com.salao.dao.ClienteDao;
 import br.com.salao.dao.JpaUtil;
+import br.com.salao.dao.ProfissionalDao;
 import br.com.salao.exception.RegraNegocioException;
 import br.com.salao.model.Agendamento;
 import br.com.salao.model.Cliente;
+import br.com.salao.model.Profissional;
 import br.com.salao.model.Servico;
 import jakarta.persistence.EntityManager;
 
@@ -46,24 +48,36 @@ public class AgendamentoService {
         return dataHora;
     }
 
-    /** Clientes que já têm horário em aberto neste mesmo dia e hora (para avisar antes de salvar). */
-    public List<String> conflitos(LocalDateTime dataHora, Long ignorarId) {
-        return JpaUtil.consultar(em -> new AgendamentoDao(em).clientesNoHorario(dataHora, ignorarId));
+    /**
+     * Avisos de choque de horário, para mostrar antes de salvar: a profissional já atende outra cliente
+     * nesse horário, ou a cliente já está marcada com outra profissional.
+     */
+    public List<String> conflitos(LocalDateTime dataHora, Long profissionalId, Long clienteId, Long ignorarId) {
+        return JpaUtil.consultar(em -> new AgendamentoDao(em)
+                .conflitos(dataHora, profissionalId, clienteId, ignorarId).stream()
+                .map(a -> a.getProfissional() != null && a.getProfissional().getId().equals(profissionalId)
+                        ? a.getNomeProfissional() + " já atende " + a.getCliente().getNome() + " nesse horário."
+                        : a.getCliente().getNome() + " já está marcada nesse horário com " + a.getNomeProfissional() + ".")
+                .toList());
     }
 
     /** id nulo registra um agendamento novo; com id, altera o existente. */
-    public Agendamento salvar(Long id, Long clienteId, LocalDateTime dataHora,
+    public Agendamento salvar(Long id, Long clienteId, Long profissionalId, LocalDateTime dataHora,
                               Collection<Long> servicoIds, String observacao) {
         String obs = Validacao.observacao(observacao);
         return JpaUtil.transacao(em -> {
             if (clienteId == null) throw new RegraNegocioException("Escolha a cliente.");
             Cliente cliente = new ClienteDao(em).buscarPorId(clienteId)
                     .orElseThrow(() -> new RegraNegocioException("Cliente não encontrada."));
+            if (profissionalId == null) throw new RegraNegocioException("Escolha a profissional que vai atender.");
+            Profissional profissional = new ProfissionalDao(em).buscarPorId(profissionalId)
+                    .orElseThrow(() -> new RegraNegocioException("Profissional não encontrada."));
             Set<Servico> servicos = carregarServicos(em, servicoIds);
             AgendamentoDao dao = new AgendamentoDao(em);
-            if (id == null) return dao.salvar(new Agendamento(cliente, dataHora, servicos, obs));
+            if (id == null) return dao.salvar(new Agendamento(cliente, profissional, dataHora, servicos, obs));
             Agendamento agendamento = buscar(dao, id);
             agendamento.setCliente(cliente);
+            agendamento.setProfissional(profissional);
             agendamento.setDataHora(dataHora);
             agendamento.substituirServicos(servicos);
             agendamento.setObservacao(obs);

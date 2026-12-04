@@ -8,6 +8,7 @@
         <class>br.com.salao.model.EntidadeBase</class>
         <class>br.com.salao.model.Cliente</class>
         <class>br.com.salao.model.Servico</class>
+        <class>br.com.salao.model.Profissional</class>
         <class>br.com.salao.model.Agendamento</class>
         <class>br.com.salao.model.MovimentoFidelidade</class>
         <class>br.com.salao.model.PontoFidelidade</class>

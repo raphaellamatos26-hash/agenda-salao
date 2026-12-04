@@ -47,6 +47,7 @@
                 <columns>
                     <TableColumn fx:id="colData" text="Data e hora" minWidth="120" maxWidth="140"/>
                     <TableColumn fx:id="colServicos" text="Serviços"/>
+                    <TableColumn fx:id="colProfissional" text="Profissional"/>
                     <TableColumn fx:id="colValor" text="Valor" minWidth="80" maxWidth="100"/>
                     <TableColumn fx:id="colStatus" text="Situação" minWidth="100" maxWidth="120"/>
                 </columns>

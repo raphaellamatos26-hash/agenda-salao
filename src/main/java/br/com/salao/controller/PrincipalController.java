@@ -32,13 +32,13 @@ public class PrincipalController {
     @FXML private VBox menuLateral;
     @FXML private ScrollPane rolagem;
     @FXML private StackPane conteudo;
-    @FXML private ToggleButton btnInicio, btnAgendamentos, btnClientes, btnFidelidade, btnHistorico, btnServicos;
+    @FXML private ToggleButton btnInicio, btnAgendamentos, btnClientes, btnFidelidade, btnHistorico, btnProfissionais, btnServicos;
 
     private final ToggleGroup grupoMenu = new ToggleGroup();
 
     @FXML
     private void initialize() {
-        for (ToggleButton b : new ToggleButton[]{btnInicio, btnAgendamentos, btnClientes, btnFidelidade, btnHistorico, btnServicos}) {
+        for (ToggleButton b : new ToggleButton[]{btnInicio, btnAgendamentos, btnClientes, btnFidelidade, btnHistorico, btnProfissionais, btnServicos}) {
             b.setToggleGroup(grupoMenu);
             MenuItem item = new MenuItem(b.getText());
             item.setOnAction(e -> b.fire());
@@ -66,6 +66,7 @@ public class PrincipalController {
     @FXML public void abrirClientes() { abrir("clientes", btnClientes); }
     @FXML public void abrirFidelidade() { abrir("fidelidade", btnFidelidade); }
     @FXML public void abrirHistorico() { abrir("historico", btnHistorico); }
+    @FXML public void abrirProfissionais() { abrir("profissionais", btnProfissionais); }
     @FXML public void abrirServicos() { abrir("servicos", btnServicos); }
 
     /** Abre a tela de agendamentos com a cliente já escolhida no formulário. */

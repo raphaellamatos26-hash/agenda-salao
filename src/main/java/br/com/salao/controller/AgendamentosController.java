@@ -2,11 +2,13 @@ package br.com.salao.controller;
 
 import br.com.salao.model.Agendamento;
 import br.com.salao.model.Cliente;
+import br.com.salao.model.Profissional;
 import br.com.salao.model.Servico;
 import br.com.salao.model.StatusAgendamento;
 import br.com.salao.service.AgendamentoService;
 import br.com.salao.service.ClienteService;
 import br.com.salao.service.FidelidadeService;
+import br.com.salao.service.ProfissionalService;
 import br.com.salao.service.ServicoService;
 import br.com.salao.util.Celulas;
 import br.com.salao.util.Formatos;
@@ -40,10 +42,12 @@ public class AgendamentosController implements ControladorFilho {
     private static final String PERIODO_ANTERIORES = "Anteriores";
     private static final String PERIODO_TODOS = "Todos";
     private static final String SITUACAO_TODAS = "Todas as situações";
+    private static final String PROFISSIONAL_TODAS = "Todas as profissionais";
 
     private final AgendamentoService service = new AgendamentoService();
     private final ClienteService clienteService = new ClienteService();
     private final ServicoService servicoService = new ServicoService();
+    private final ProfissionalService profissionalService = new ProfissionalService();
     private final FidelidadeService fidelidade = new FidelidadeService();
 
     private final ObservableList<Agendamento> todos = FXCollections.observableArrayList();
@@ -53,14 +57,15 @@ public class AgendamentosController implements ControladorFilho {
 
     @FXML private TextField txtBusca;
     @FXML private ComboBox<String> cmbPeriodo;
-    @FXML private ComboBox<Object> cmbSituacao;
+    @FXML private ComboBox<Object> cmbSituacao, cmbFiltroProfissional;
     @FXML private TableView<Agendamento> tabela;
     @FXML private TableColumn<Agendamento, LocalDateTime> colData, colHora;
-    @FXML private TableColumn<Agendamento, String> colCliente, colServicos;
+    @FXML private TableColumn<Agendamento, String> colCliente, colProfissional, colServicos;
     @FXML private TableColumn<Agendamento, BigDecimal> colValor;
     @FXML private TableColumn<Agendamento, StatusAgendamento> colStatus;
     @FXML private Label lblTotal, lblModo, lblValor, lblStatus;
     @FXML private ComboBox<Cliente> cmbCliente;
+    @FXML private ComboBox<Profissional> cmbProfissional;
     @FXML private ListView<Servico> listaServicos;
     @FXML private DatePicker dpData;
     @FXML private ComboBox<String> cmbHora;
@@ -79,10 +84,11 @@ public class AgendamentosController implements ControladorFilho {
 
     private void configurarTabela() {
         colData.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getDataHora()));
-        Formatos.formatarColuna(colData, dh -> Formatos.diaCurto(dh.toLocalDate()) + "/" + dh.getYear() % 100);
+        Formatos.formatarColuna(colData, dh -> Formatos.diaCurto(dh.toLocalDate()));
         colHora.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getDataHora()));
         Formatos.formatarColuna(colHora, Formatos.HORA);
         colCliente.setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().getCliente().getNome()));
+        colProfissional.setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().getNomeProfissional()));
         colServicos.setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().getDescricaoServicos()));
         colValor.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getValorTotal()));
         Formatos.formatarColuna(colValor, Formatos::moeda);
@@ -105,6 +111,9 @@ public class AgendamentosController implements ControladorFilho {
         txtBusca.textProperty().addListener((o, a, n) -> aplicarFiltro());
         cmbPeriodo.valueProperty().addListener((o, a, n) -> aplicarFiltro());
         cmbSituacao.valueProperty().addListener((o, a, n) -> aplicarFiltro());
+        cmbFiltroProfissional.getItems().add(PROFISSIONAL_TODAS);
+        cmbFiltroProfissional.setValue(PROFISSIONAL_TODAS);
+        cmbFiltroProfissional.valueProperty().addListener((o, a, n) -> aplicarFiltro());
     }
 
     private void configurarFormulario() {
@@ -135,6 +144,9 @@ public class AgendamentosController implements ControladorFilho {
         try {
             cmbCliente.getItems().setAll(clienteService.listar());
             listaServicos.getItems().setAll(servicoService.listar());
+            List<Profissional> profissionais = profissionalService.listar();
+            cmbProfissional.getItems().setAll(profissionais);
+            cmbFiltroProfissional.getItems().addAll(profissionais);
         } catch (Exception e) {
             Alertas.erro(e);
         }
@@ -154,6 +166,7 @@ public class AgendamentosController implements ControladorFilho {
         String termo = Formatos.normalizar(txtBusca.getText().trim());
         String periodo = cmbPeriodo.getValue();
         Object situacao = cmbSituacao.getValue();
+        Object profissional = cmbFiltroProfissional.getValue();
         LocalDate hoje = LocalDate.now();
 
         // Hoje e próximos: do mais cedo para o mais tarde. Anteriores e todos: do mais recente para o mais antigo.
@@ -170,7 +183,9 @@ public class AgendamentosController implements ControladorFilho {
                 default -> true;
             };
             boolean naSituacao = !(situacao instanceof StatusAgendamento s) || a.getStatus() == s;
-            return noPeriodo && naSituacao && Formatos.normalizar(a.getCliente().getNome()).contains(termo);
+            boolean daProfissional = !(profissional instanceof Profissional p)
+                    || (a.getProfissional() != null && a.getProfissional().getId().equals(p.getId()));
+            return noPeriodo && naSituacao && daProfissional && Formatos.normalizar(a.getCliente().getNome()).contains(termo);
         });
         lblTotal.setText(filtrados.size() + " agendamento(s) na lista");
     }
@@ -199,6 +214,7 @@ public class AgendamentosController implements ControladorFilho {
         lblModo.setText("Novo agendamento");
         cmbCliente.setValue(null);
         cmbCliente.getEditor().clear();
+        cmbProfissional.setValue(null);
         servicosMarcados.values().forEach(p -> p.set(false));
         dpData.setValue(LocalDate.now());
         cmbHora.setValue(null);
@@ -213,6 +229,8 @@ public class AgendamentosController implements ControladorFilho {
         lblModo.setText("Editando agendamento");
         cmbCliente.getItems().stream().filter(c -> c.getId().equals(a.getCliente().getId())).findFirst()
                 .ifPresentOrElse(cmbCliente::setValue, () -> cmbCliente.setValue(a.getCliente()));
+        cmbProfissional.setValue(a.getProfissional() == null ? null : cmbProfissional.getItems().stream()
+                .filter(p -> p.getId().equals(a.getProfissional().getId())).findFirst().orElse(null));
         servicosMarcados.values().forEach(p -> p.set(false));
         for (Servico s : a.getServicos()) marcado(s).set(true);
         dpData.setValue(a.getDataHora().toLocalDate());
@@ -246,20 +264,28 @@ public class AgendamentosController implements ControladorFilho {
         try {
             Cliente cliente = clienteDoFormulario();
             if (cliente == null) return;
+            Profissional profissional = cmbProfissional.getValue();
+            if (profissional == null) {
+                Alertas.aviso(cmbProfissional.getItems().isEmpty()
+                        ? "Cadastre primeiro quem atende no salão, na tela Profissionais."
+                        : "Escolha a profissional que vai atender.");
+                return;
+            }
             String hora = cmbHora.getEditor().getText();
             LocalDateTime dataHora = service.montarDataHora(Formatos.lerData(dpData), hora, emEdicao == null);
             List<Long> servicos = servicosEscolhidos();
             Long id = emEdicao == null ? null : emEdicao.getId();
 
-            List<String> ocupado = service.conflitos(dataHora, id);
-            if (!ocupado.isEmpty() && !Alertas.confirmar("Já existe horário marcado para " + String.join(", ", ocupado)
-                    + " em " + Formatos.dataHora(dataHora) + ".\n\nMarcar mesmo assim?")) return;
+            List<String> avisos = service.conflitos(dataHora, profissional.getId(), cliente.getId(), id);
+            if (!avisos.isEmpty() && !Alertas.confirmar("Choque de horário em " + Formatos.dataHora(dataHora) + ":\n\n"
+                    + String.join("\n", avisos) + "\n\nMarcar mesmo assim?")) return;
 
-            Agendamento salvo = service.salvar(id, cliente.getId(), dataHora, servicos, txtObservacao.getText());
+            Agendamento salvo = service.salvar(id, cliente.getId(), profissional.getId(), dataHora, servicos,
+                    txtObservacao.getText());
             String quando = Formatos.dataHora(salvo.getDataHora());
             recarregar();
             novo();
-            lblStatus.setText("Agendamento salvo: " + cliente.getNome() + ", " + quando + ".");
+            lblStatus.setText("Agendamento salvo: " + cliente.getNome() + " com " + profissional.getNome() + ", " + quando + ".");
         } catch (Exception e) {
             Alertas.erro(e);
         }

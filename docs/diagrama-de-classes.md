@@ -15,6 +15,10 @@ classDiagram
         +temRecompensaDisponivel() boolean
         +getSituacaoFidelidade() String
     }
+    class Profissional {
+        -String nome
+        -String especialidade
+    }
     class Servico {
         -String nome
         -BigDecimal preco
@@ -49,6 +53,7 @@ classDiagram
     }
 
     EntidadeBase <|-- Cliente
+    EntidadeBase <|-- Profissional
     EntidadeBase <|-- Servico
     EntidadeBase <|-- Agendamento
     EntidadeBase <|-- MovimentoFidelidade
@@ -56,6 +61,7 @@ classDiagram
     MovimentoFidelidade <|-- ResgateRecompensa
     Cliente "1" --> "0..*" Agendamento : marca
     Cliente "1" --> "0..*" MovimentoFidelidade : acumula
+    Profissional "1" --> "0..*" Agendamento : atende
     Agendamento "0..*" --> "1..*" Servico : inclui
     Agendamento --> StatusAgendamento
 ```
@@ -65,8 +71,9 @@ classDiagram
 | Tabela | Origem |
 |---|---|
 | `cliente` | `Cliente` |
+| `profissional` | `Profissional` |
 | `servico` | `Servico` |
-| `agendamento` | `Agendamento` (chave estrangeira `cliente_id`) |
+| `agendamento` | `Agendamento` (chaves estrangeiras `cliente_id` e `profissional_id`) |
 | `agendamento_servico` | relacionamento N:N entre `Agendamento` e `Servico` |
 | `movimento_fidelidade` | `PontoFidelidade` e `ResgateRecompensa` na mesma tabela, separados pela coluna `tipo` (`PONTO` ou `RESGATE`) |
 

@@ -23,14 +23,19 @@ Na **Agenda de hoje**, clique em um horário e use **Concluir** quando a cliente
 1. Clique em **Agendamentos** no menu.
 2. Em **Cliente**, comece a digitar o nome ou clique na setinha para escolher.
    Se for uma cliente nova, digite o nome completo e, ao salvar, o sistema pede o telefone.
-3. Marque os serviços (pode marcar mais de um).
-4. Escolha a data e o horário. O horário também pode ser digitado, por exemplo `14:30`.
-5. Clique em **Salvar agendamento**.
+3. Em **Profissional**, escolha quem vai atender.
+4. Marque os serviços (pode marcar mais de um).
+5. Escolha a data e o horário. O horário também pode ser digitado, por exemplo `14:30`.
+6. Clique em **Salvar agendamento**.
+
+Cada profissional tem a sua agenda. O sistema avisa se a profissional escolhida já tem outra cliente
+nesse horário, ou se a cliente já está marcada com outra profissional.
 
 Para mudar um horário, clique nele na lista, altere o que precisar e salve de novo.
 Use **Limpar** para voltar a um agendamento novo.
 
-Os filtros em cima da lista mostram os horários de hoje, os próximos, os anteriores ou todos.
+Os filtros em cima da lista mostram os horários de hoje, os próximos, os anteriores ou todos,
+e também só os horários de uma profissional.
 
 ## Quando a cliente for atendida
 
@@ -70,6 +75,11 @@ Escolha a cliente e veja:
 - os serviços que já fez e quando foi a última vez;
 - todos os agendamentos, anteriores e futuros;
 - todos os pontos ganhos e recompensas usadas.
+
+## Profissionais
+
+Lista de quem atende no salão, com nome e especialidade. Elas aparecem no campo **Profissional**
+na hora de agendar. Quem já tem horários marcados não pode ser excluída.
 
 ## Serviços
 

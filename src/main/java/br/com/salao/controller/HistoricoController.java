@@ -37,7 +37,7 @@ public class HistoricoController implements ControladorFilho {
     @FXML private Label lblPontos, lblSituacao, lblRealizados, lblRecompensas, lblGanhos, lblUltima, lblTelefone;
     @FXML private TableView<Agendamento> tabelaAgendamentos;
     @FXML private TableColumn<Agendamento, LocalDateTime> colData;
-    @FXML private TableColumn<Agendamento, String> colServicos;
+    @FXML private TableColumn<Agendamento, String> colServicos, colProfissional;
     @FXML private TableColumn<Agendamento, BigDecimal> colValor;
     @FXML private TableColumn<Agendamento, StatusAgendamento> colStatus;
     @FXML private TableView<ServicoRealizado> tabelaServicos;
@@ -63,6 +63,7 @@ public class HistoricoController implements ControladorFilho {
         colData.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getDataHora()));
         Formatos.formatarColuna(colData, Formatos.DATA_HORA);
         colServicos.setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().getDescricaoServicos()));
+        colProfissional.setCellValueFactory(d -> new ReadOnlyStringWrapper(d.getValue().getNomeProfissional()));
         colValor.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getValorTotal()));
         Formatos.formatarColuna(colValor, Formatos::moeda);
         colStatus.setCellValueFactory(d -> new ReadOnlyObjectWrapper<>(d.getValue().getStatus()));

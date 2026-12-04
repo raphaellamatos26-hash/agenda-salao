@@ -10,7 +10,7 @@ import java.util.List;
 
 public class AgendamentoDao extends AbstractDao<Agendamento> {
     private static final String BASE =
-            "select distinct a from Agendamento a join fetch a.cliente left join fetch a.servicos ";
+            "select distinct a from Agendamento a join fetch a.cliente left join fetch a.profissional left join fetch a.servicos ";
 
     public AgendamentoDao(EntityManager em) { super(em, Agendamento.class); }
 
@@ -41,13 +41,19 @@ public class AgendamentoDao extends AbstractDao<Agendamento> {
                 .setParameter("id", clienteId).getResultList();
     }
 
-    /** Nomes das clientes que já têm horário em aberto neste mesmo dia e hora. */
-    public List<String> clientesNoHorario(LocalDateTime dataHora, Long ignorarId) {
-        String jpql = "select a.cliente.nome from Agendamento a where a.dataHora = :dh and a.status = :status"
+    /**
+     * Horários em aberto no mesmo dia e hora que batem com o novo: a mesma profissional já está ocupada
+     * ou a mesma cliente já está marcada com outra pessoa.
+     */
+    public List<Agendamento> conflitos(LocalDateTime dataHora, Long profissionalId, Long clienteId, Long ignorarId) {
+        String jpql = BASE + "where a.dataHora = :dh and a.status = :status"
+                + " and (a.profissional.id = :prof or a.cliente.id = :cli)"
                 + (ignorarId != null ? " and a.id <> :id" : "");
-        TypedQuery<String> q = em.createQuery(jpql, String.class)
+        TypedQuery<Agendamento> q = em.createQuery(jpql, Agendamento.class)
                 .setParameter("dh", dataHora)
-                .setParameter("status", StatusAgendamento.AGENDADO);
+                .setParameter("status", StatusAgendamento.AGENDADO)
+                .setParameter("prof", profissionalId)
+                .setParameter("cli", clienteId);
         if (ignorarId != null) q.setParameter("id", ignorarId);
         return q.getResultList();
     }

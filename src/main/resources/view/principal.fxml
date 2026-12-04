@@ -26,6 +26,7 @@
             <ToggleButton fx:id="btnClientes" text="Clientes" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirClientes"/>
             <ToggleButton fx:id="btnFidelidade" text="Fidelidade" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirFidelidade"/>
             <ToggleButton fx:id="btnHistorico" text="Histórico" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirHistorico"/>
+            <ToggleButton fx:id="btnProfissionais" text="Profissionais" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirProfissionais"/>
             <ToggleButton fx:id="btnServicos" text="Serviços" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirServicos"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Fazer backup agora" styleClass="botao-backup" maxWidth="Infinity" onAction="#fazerBackup"/>

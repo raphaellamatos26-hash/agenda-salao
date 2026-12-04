@@ -10,20 +10,22 @@
         <Label text="Marque horários e depois registre se foram concluídos ou cancelados." styleClass="subtitulo" wrapText="true"/>
     </VBox>
 
-    <PainelResponsivo VBox.vgrow="ALWAYS" larguraLateral="370">
+    <PainelResponsivo VBox.vgrow="ALWAYS" larguraLateral="340">
         <VBox styleClass="cartao" spacing="10">
             <FlowPane hgap="8" vgap="8">
                 <TextField fx:id="txtBusca" promptText="Buscar cliente" prefWidth="190"/>
                 <ComboBox fx:id="cmbPeriodo" prefWidth="165"/>
                 <ComboBox fx:id="cmbSituacao" prefWidth="180"/>
+                <ComboBox fx:id="cmbFiltroProfissional" prefWidth="190"/>
             </FlowPane>
             <TableView fx:id="tabela" VBox.vgrow="ALWAYS" minHeight="260">
                 <columns>
-                    <TableColumn fx:id="colData" text="Data" minWidth="100" maxWidth="120"/>
+                    <TableColumn fx:id="colData" text="Data" minWidth="82" maxWidth="92"/>
                     <TableColumn fx:id="colHora" text="Hora" minWidth="55" maxWidth="70"/>
                     <TableColumn fx:id="colCliente" text="Cliente"/>
+                    <TableColumn fx:id="colProfissional" text="Profissional"/>
                     <TableColumn fx:id="colServicos" text="Serviços"/>
-                    <TableColumn fx:id="colValor" text="Valor" minWidth="80" maxWidth="100"/>
+                    <TableColumn fx:id="colValor" text="Valor" minWidth="78" maxWidth="86"/>
                     <TableColumn fx:id="colStatus" text="Situação" minWidth="100" maxWidth="120"/>
                 </columns>
                 <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
@@ -42,6 +44,8 @@
             <Label text="Cliente *" styleClass="rotulo-campo"/>
             <ComboBox fx:id="cmbCliente" editable="true" maxWidth="Infinity" promptText="Digite ou escolha o nome"/>
             <Label text="Se a cliente for nova, digite o nome que o sistema pede o telefone." styleClass="texto-dica" wrapText="true"/>
+            <Label text="Profissional *" styleClass="rotulo-campo"/>
+            <ComboBox fx:id="cmbProfissional" maxWidth="Infinity" promptText="Quem vai atender"/>
             <Label text="Serviços * (marque um ou mais)" styleClass="rotulo-campo"/>
             <ListView fx:id="listaServicos" prefHeight="170" minHeight="120"/>
             <HBox spacing="10">

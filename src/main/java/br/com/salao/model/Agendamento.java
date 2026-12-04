@@ -21,7 +21,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Horário marcado para uma cliente (N:1) com um ou mais serviços (N:N).
+ * Horário marcado para uma cliente (N:1), com uma profissional (N:1) e um ou mais serviços (N:N).
  * Começa como AGENDADO e depois é marcado como CONCLUÍDO ou CANCELADO.
  */
 @Entity
@@ -30,6 +30,11 @@ public class Agendamento extends EntidadeBase {
     @ManyToOne(optional = false)
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
+
+    /** Quem vai atender. Pode ficar vazio só em agendamentos antigos, de antes desse cadastro. */
+    @ManyToOne
+    @JoinColumn(name = "profissional_id")
+    private Profissional profissional;
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "agendamento_servico",
@@ -49,8 +54,10 @@ public class Agendamento extends EntidadeBase {
 
     protected Agendamento() { }
 
-    public Agendamento(Cliente cliente, LocalDateTime dataHora, Collection<Servico> servicos, String observacao) {
+    public Agendamento(Cliente cliente, Profissional profissional, LocalDateTime dataHora,
+                       Collection<Servico> servicos, String observacao) {
         this.cliente = Objects.requireNonNull(cliente);
+        this.profissional = Objects.requireNonNull(profissional);
         this.dataHora = Objects.requireNonNull(dataHora);
         this.servicos.addAll(servicos);
         this.observacao = observacao;
@@ -58,6 +65,9 @@ public class Agendamento extends EntidadeBase {
 
     public Cliente getCliente() { return cliente; }
     public void setCliente(Cliente cliente) { this.cliente = Objects.requireNonNull(cliente); }
+    public Profissional getProfissional() { return profissional; }
+    public void setProfissional(Profissional profissional) { this.profissional = Objects.requireNonNull(profissional); }
+    public String getNomeProfissional() { return profissional == null ? "Não definida" : profissional.getNome(); }
     public LocalDateTime getDataHora() { return dataHora; }
     public void setDataHora(LocalDateTime dataHora) { this.dataHora = Objects.requireNonNull(dataHora); }
     public Set<Servico> getServicos() { return servicos; }
