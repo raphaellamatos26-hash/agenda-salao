@@ -79,7 +79,7 @@ ou o preço. Um serviço que já foi usado em algum agendamento não pode ser ex
 ## Cópia de segurança
 
 O sistema faz uma cópia sozinho toda vez que abre e fecha. Também dá para fazer na hora pelo botão
-**Fazer backup agora**. As cópias ficam na pasta `AgendaSalaobackups`, dentro da pasta do seu usuário no computador. É bom copiar essa pasta para um pen drive
+**Fazer backup agora**. As cópias ficam na pasta `AgendaSalao\backups`, dentro da pasta do seu usuário no computador. É bom copiar essa pasta para um pen drive
 de vez em quando.
 
 ## Mensagens de aviso
