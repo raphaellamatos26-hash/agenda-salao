@@ -56,14 +56,23 @@ Manual do usuário: `docs/manual-do-usuario.md`.
 Precisa do JDK 21 ou mais novo. O Maven vem junto (`mvnw.cmd`).
 
 - Desenvolvimento: `mvnw.cmd javafx:run`
-- Gerar o executável: `gerar-executavel.bat` e depois `iniciar.bat`
-- No computador do salão: instale o Java 21 (JRE), copie `agenda-salao-1.0.0.jar` e
-  `Abrir Agenda.bat` para uma pasta e dê dois cliques no `Abrir Agenda.bat`. Os dados ficam na pasta
-  `dados` dentro dessa mesma pasta.
+- Só o `.jar` (precisa de Java 21 instalado): `gerar-executavel.bat` e depois `iniciar.bat`
+- **Para instalar no salão:** `gerar-programa.bat` cria a pasta `pacote\Agenda do Salao` com o Java
+  embutido, então o computador do salão não precisa ter Java.
+
+### Instalação no computador do salão
+
+1. Copie a pasta `Agenda do Salao` (ou o `.zip` dela) para o computador, por exemplo em `C:\Agenda do Salao`.
+2. Abra a pasta, clique com o botão direito em `Agenda do Salao.exe` e escolha
+   *Enviar para > Área de trabalho (criar atalho)*.
+3. Abra pelo atalho da área de trabalho.
+
+Os dados e as cópias de segurança ficam em `C:\Users\<usuário>\AgendaSalao` (`dados` e `backups`).
+Assim, se o programa for copiado de novo ou atualizado, os dados continuam lá.
 
 Na primeira vez o sistema já cadastra alguns serviços com preço de exemplo. É só ajustar na tela Serviços.
 
 ## Restaurar uma cópia de segurança
 
-Feche o sistema, apague o arquivo `dados/salao.mv.db`, abra o `.zip` escolhido da pasta `backups` e
-coloque o `salao.mv.db` que está dentro dele na pasta `dados`.
+Feche o sistema, apague o arquivo `AgendaSalao\dados\salao.mv.db`, abra o `.zip` escolhido da pasta
+`AgendaSalao\backups` e coloque o `salao.mv.db` que está dentro dele na pasta `AgendaSalao\dados`.

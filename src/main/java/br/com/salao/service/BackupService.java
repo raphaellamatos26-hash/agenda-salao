@@ -2,6 +2,7 @@ package br.com.salao.service;
 
 import br.com.salao.dao.JpaUtil;
 import br.com.salao.exception.ErroPersistenciaException;
+import br.com.salao.util.Pastas;
 import org.hibernate.Session;
 
 import java.io.IOException;
@@ -24,7 +25,7 @@ public final class BackupService {
     private BackupService() { }
 
     public static Path fazerBackup() {
-        Path pasta = Path.of("backups").toAbsolutePath();
+        Path pasta = Pastas.backups();
         try {
             Files.createDirectories(pasta);
             Path arquivo = pasta.resolve("backup-" + FORMATO.format(LocalDateTime.now()) + ".zip");

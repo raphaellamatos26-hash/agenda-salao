@@ -11,7 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.nio.file.Path;
+import br.com.salao.util.Pastas;
 
 public class Main extends Application {
     public static final String CSS = "/style.css";
@@ -20,7 +20,7 @@ public class Main extends Application {
     public void start(Stage stage) {
         Thread.setDefaultUncaughtExceptionHandler((thread, erro) -> Platform.runLater(() -> Alertas.erro(erro)));
         try {
-            JpaUtil.iniciar(Path.of("dados").toAbsolutePath());
+            JpaUtil.iniciar(Pastas.dados());
             CatalogoInicial.semearSeVazio();
             tentarBackup();
 
