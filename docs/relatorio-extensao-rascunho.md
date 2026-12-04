@@ -79,7 +79,7 @@ concluir e cancelar; programa de fidelidade com registro de pontos e uso da reco
 
 ## Outras informações / resultados relevantes
 
-- Repositório: [link do repositório]
+- Repositório: https://github.com/raphaellamatos26-hash/agenda-salao
 - Manual do usuário: `docs/manual-do-usuario.md`
 - Uso após a implantação: [como o salão está usando]
 - Continuidade: [ex.: lembrete de horário por WhatsApp, relatório mensal de serviços]
