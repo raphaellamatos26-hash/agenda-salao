@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import br.com.salao.util.PainelResponsivo?>
+
+<VBox styleClass="tela" spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.salao.controller.InicioController">
+    <FlowPane hgap="12" vgap="10" alignment="CENTER_LEFT" styleClass="cabecalho">
+        <VBox spacing="2">
+            <Label fx:id="lblSaudacao" text="Olá!" styleClass="titulo"/>
+            <Label fx:id="lblData" styleClass="subtitulo"/>
+        </VBox>
+    </FlowPane>
+    <HBox spacing="10">
+        <Button text="+  Novo agendamento" styleClass="botao-primario" onAction="#novoAgendamento"/>
+        <Button text="+  Nova cliente" onAction="#novaCliente"/>
+    </HBox>
+
+    <!-- Números do dia -->
+    <FlowPane hgap="14" vgap="14">
+        <VBox styleClass="cartao-numero">
+            <Label text="Agendamentos hoje" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblHoje" text="0" styleClass="cartao-valor"/>
+            <Label fx:id="lblHojeDetalhe" styleClass="cartao-detalhe"/>
+        </VBox>
+        <VBox styleClass="cartao-numero">
+            <Label text="Clientes cadastradas" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblClientes" text="0" styleClass="cartao-valor"/>
+            <Label text="no total" styleClass="cartao-detalhe"/>
+        </VBox>
+        <VBox styleClass="cartao-numero, cartao-destaque">
+            <Label text="Recompensas liberadas" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblRecompensas" text="0" styleClass="cartao-valor"/>
+            <Label fx:id="lblRecompensasDetalhe" styleClass="cartao-detalhe"/>
+        </VBox>
+        <VBox styleClass="cartao-numero">
+            <Label text="Próximo horário" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblProximo" text="--:--" styleClass="cartao-valor"/>
+            <Label fx:id="lblProximoDetalhe" styleClass="cartao-detalhe"/>
+        </VBox>
+    </FlowPane>
+
+    <PainelResponsivo VBox.vgrow="ALWAYS" larguraLateral="340">
+        <VBox styleClass="cartao" spacing="10">
+            <Label text="Agenda de hoje" styleClass="cartao-titulo"/>
+            <TableView fx:id="tabelaHoje" VBox.vgrow="ALWAYS" minHeight="220">
+                <columns>
+                    <TableColumn fx:id="colHora" text="Hora" minWidth="60" maxWidth="80"/>
+                    <TableColumn fx:id="colCliente" text="Cliente"/>
+                    <TableColumn fx:id="colServicos" text="Serviços"/>
+                    <TableColumn fx:id="colStatus" text="Situação" minWidth="100" maxWidth="120"/>
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            </TableView>
+            <FlowPane hgap="8" vgap="8">
+                <Button text="✓  Concluir" styleClass="botao-sucesso" onAction="#concluir"/>
+                <Button text="Cancelar horário" onAction="#cancelar"/>
+                <Button text="Abrir agendamentos" styleClass="botao-link" onAction="#abrirAgendamentos"/>
+            </FlowPane>
+        </VBox>
+        <VBox styleClass="cartao" spacing="10">
+            <Label text="Próximos horários" styleClass="cartao-titulo"/>
+            <ListView fx:id="listaProximos" VBox.vgrow="ALWAYS" minHeight="220" styleClass="lista-proximos"/>
+        </VBox>
+    </PainelResponsivo>
+</VBox>

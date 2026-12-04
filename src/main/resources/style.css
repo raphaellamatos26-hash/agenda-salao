@@ -1,0 +1,210 @@
+/* Agenda do Salão: tons rosé e ameixa, cartões brancos e bordas arredondadas */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial";
+    -fx-font-size: 13.5px;
+    -cor-fundo: #faf6f4;
+    -cor-texto: #2b2129;
+    -cor-suave: #7d6f78;
+    -cor-borda: #ece2e4;
+    -cor-rosa: #c2416b;
+    -cor-rosa-escuro: #a3315a;
+    -cor-rosa-claro: #fbe9ef;
+    -cor-ameixa: #2f1d2f;
+    -fx-background-color: -cor-fundo;
+    -fx-focus-color: #c2416b;
+    -fx-faint-focus-color: #c2416b22;
+    -fx-accent: #c2416b;
+}
+.label { -fx-text-fill: -cor-texto; }
+
+/* ---------- Estrutura ---------- */
+.raiz { -fx-background-color: -cor-fundo; }
+.rolagem, .rolagem > .viewport { -fx-background-color: transparent; -fx-background: -cor-fundo; }
+.rolagem { -fx-padding: 0; -fx-background-insets: 0; }
+.conteudo { -fx-background-color: -cor-fundo; }
+.tela { -fx-padding: 26 28 26 28; }
+.raiz:compacto .tela { -fx-padding: 16 14 16 14; }
+
+/* ---------- Menu lateral ---------- */
+.menu-lateral {
+    -fx-background-color: linear-gradient(to bottom, #3a2238, #241523);
+    -fx-padding: 26 16 20 16;
+    -fx-pref-width: 220;
+    -fx-min-width: 220;
+}
+.logo-icone { -fx-text-fill: #f3a8c0; -fx-font-size: 30px; }
+.logo { -fx-text-fill: white; -fx-font-size: 19px; -fx-font-weight: bold; }
+.logo-sub { -fx-text-fill: #c9b3c4; -fx-font-size: 12px; }
+.item-menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e8dbe5;
+    -fx-font-size: 14.5px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 11 14 11 14;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.item-menu:hover { -fx-background-color: #ffffff14; }
+.item-menu:selected {
+    -fx-background-color: -cor-rosa;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.botao-backup {
+    -fx-background-color: #ffffff12;
+    -fx-text-fill: #d9c7d3;
+    -fx-background-radius: 10;
+    -fx-padding: 9 12 9 12;
+    -fx-cursor: hand;
+}
+.botao-backup:hover { -fx-background-color: #ffffff24; }
+
+/* ---------- Barra de cima (tela estreita) ---------- */
+.barra-compacta {
+    -fx-background-color: linear-gradient(to right, #3a2238, #241523);
+    -fx-padding: 10 14 10 14;
+}
+.logo-icone-compacto { -fx-text-fill: #f3a8c0; -fx-font-size: 20px; }
+.logo-compacto { -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; }
+.botao-menu-compacto {
+    -fx-background-color: -cor-rosa;
+    -fx-background-radius: 10;
+    -fx-padding: 7 12 7 12;
+}
+.botao-menu-compacto > .label { -fx-text-fill: white; -fx-font-weight: bold; }
+.botao-menu-compacto > .arrow-button { -fx-padding: 0; }
+.botao-menu-compacto > .arrow-button > .arrow { -fx-padding: 0; -fx-shape: ""; }
+.context-menu { -fx-background-radius: 10; -fx-padding: 6; }
+.menu-item { -fx-padding: 9 18 9 14; -fx-background-radius: 8; }
+.menu-item:focused { -fx-background-color: -cor-rosa-claro; }
+.menu-item:focused > .label { -fx-text-fill: -cor-rosa-escuro; }
+
+/* ---------- Títulos ---------- */
+.titulo { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -cor-ameixa; }
+.subtitulo { -fx-font-size: 14px; -fx-text-fill: -cor-suave; }
+.cartao-titulo { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -cor-ameixa; }
+.rotulo-campo { -fx-font-weight: bold; -fx-text-fill: #4a3c46; -fx-font-size: 12.5px; }
+.texto-suave { -fx-text-fill: -cor-suave; -fx-font-size: 12px; }
+.texto-dica { -fx-text-fill: -cor-suave; -fx-font-size: 11.5px; }
+.texto-status { -fx-text-fill: -cor-rosa-escuro; }
+.texto-valor { -fx-font-weight: bold; -fx-text-fill: -cor-ameixa; }
+
+/* ---------- Cartões ---------- */
+.cartao {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 16;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, #2f1d2f12, 18, 0, 0, 4);
+}
+.cartao-numero {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 16;
+    -fx-padding: 14 18 14 18;
+    -fx-spacing: 2;
+    -fx-effect: dropshadow(gaussian, #2f1d2f12, 18, 0, 0, 4);
+}
+.cartao-numero { -fx-pref-width: 215; }
+.raiz:compacto .cartao-numero { -fx-pref-width: 160; -fx-padding: 12 14 12 14; }
+.raiz:compacto .cartao-valor { -fx-font-size: 24px; }
+.cartao-destaque {
+    -fx-background-color: linear-gradient(to bottom right, #c2416b, #8e2a52);
+    -fx-border-color: transparent;
+}
+.cartao-destaque .label { -fx-text-fill: white; }
+.cartao-rotulo { -fx-text-fill: -cor-suave; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-wrap-text: true; }
+.cartao-valor { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -cor-ameixa; }
+.cartao-detalhe { -fx-text-fill: -cor-suave; -fx-font-size: 12px; -fx-wrap-text: true; }
+
+/* ---------- Botões ---------- */
+.button {
+    -fx-background-color: #f2eaec;
+    -fx-text-fill: -cor-texto;
+    -fx-background-radius: 10;
+    -fx-padding: 9 15 9 15;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+.button:hover { -fx-background-color: #e8dce0; }
+.button:disabled { -fx-opacity: 0.45; }
+.botao-primario { -fx-background-color: -cor-rosa; -fx-text-fill: white; }
+.botao-primario:hover { -fx-background-color: -cor-rosa-escuro; }
+.botao-sucesso { -fx-background-color: #2f855a; -fx-text-fill: white; }
+.botao-sucesso:hover { -fx-background-color: #276749; }
+.botao-perigo { -fx-background-color: transparent; -fx-text-fill: #b42318; -fx-border-color: #f1c7c2; -fx-border-radius: 10; }
+.botao-perigo:hover { -fx-background-color: #fdecea; }
+.botao-link { -fx-background-color: transparent; -fx-text-fill: -cor-rosa-escuro; -fx-underline: true; }
+.botao-link:hover { -fx-background-color: -cor-rosa-claro; }
+
+/* ---------- Campos ---------- */
+.text-field, .text-area, .date-picker, .combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e3d6da;
+    -fx-border-radius: 10;
+}
+.text-field, .combo-box .text-field { -fx-padding: 8 10 8 10; }
+.combo-box .text-field, .date-picker .text-field { -fx-border-color: transparent; -fx-background-color: transparent; }
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused { -fx-border-color: -cor-rosa; }
+.text-area .content { -fx-background-color: white; -fx-background-radius: 10; }
+.combo-box .list-cell { -fx-padding: 6 8 6 8; }
+.combo-box > .list-cell, .combo-box > .list-cell:filled:selected { -fx-background-color: transparent; -fx-text-fill: -cor-texto; }
+.combo-box-popup .list-view { -fx-background-radius: 10; }
+
+/* ---------- Tabelas e listas ---------- */
+.table-view, .list-view {
+    -fx-background-color: white;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 2;
+}
+.table-view .column-header-background { -fx-background-color: #faf3f5; -fx-background-radius: 12 12 0 0; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -cor-borda transparent;
+    -fx-size: 36;
+}
+.table-view .column-header .label { -fx-text-fill: -cor-suave; -fx-font-weight: bold; -fx-font-size: 12px; }
+.table-row-cell { -fx-background-color: white; -fx-border-color: transparent transparent #f5eef0 transparent; -fx-cell-size: 38; }
+.table-row-cell:odd { -fx-background-color: #fffcfc; }
+.table-row-cell:hover { -fx-background-color: #fdf3f6; }
+.table-row-cell:selected { -fx-background-color: -cor-rosa-claro; }
+.table-row-cell:selected .table-cell { -fx-text-fill: -cor-ameixa; }
+.table-cell { -fx-padding: 0 10 0 10; -fx-alignment: CENTER_LEFT; }
+.table-row-cell.linha-recompensa { -fx-background-color: #e7f6ec; }
+.table-row-cell.linha-recompensa:selected { -fx-background-color: #c9ecd5; }
+.list-cell { -fx-padding: 8 10 8 10; -fx-background-color: white; }
+.list-cell:filled:hover { -fx-background-color: #fdf3f6; }
+.list-cell:filled:selected { -fx-background-color: -cor-rosa-claro; }
+.list-cell:filled:selected .label, .list-cell:filled:selected { -fx-text-fill: -cor-ameixa; }
+.lista-proximos .list-cell { -fx-border-color: transparent transparent #f5eef0 transparent; }
+.proximo-hora { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -cor-rosa; }
+.proximo-dia { -fx-font-size: 11px; -fx-text-fill: -cor-suave; }
+.proximo-nome { -fx-font-weight: bold; }
+.proximo-servicos { -fx-text-fill: -cor-suave; -fx-font-size: 12px; }
+.check-box .box { -fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #d7c3ca; -fx-background-color: white; }
+.check-box:selected .box { -fx-background-color: -cor-rosa; -fx-border-color: -cor-rosa; }
+.check-box:selected .mark { -fx-background-color: white; }
+
+/* ---------- Etiquetas de situação ---------- */
+.etiqueta { -fx-padding: 3 10 3 10; -fx-background-radius: 20; -fx-font-size: 11.5px; -fx-font-weight: bold; }
+.etiqueta-agendado { -fx-background-color: #e6eefc; -fx-text-fill: #2b54a8; }
+.etiqueta-concluido { -fx-background-color: #e2f5e9; -fx-text-fill: #23683f; }
+.etiqueta-cancelado { -fx-background-color: #f3eeee; -fx-text-fill: #8a6f6f; }
+
+/* ---------- Fidelidade ---------- */
+.pontos-grande { -fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: -cor-rosa; }
+.pontos-de { -fx-font-size: 15px; -fx-text-fill: -cor-suave; -fx-padding: 0 0 10 0; }
+.barra-pontos .bar { -fx-background-color: linear-gradient(to right, #e07a9b, #c2416b); -fx-background-radius: 8; -fx-background-insets: 0; -fx-padding: 5; }
+.barra-pontos .track { -fx-background-color: #f4e6ea; -fx-background-radius: 8; -fx-background-insets: 0; }
+
+/* ---------- Diálogos ---------- */
+.dialog-pane { -fx-background-color: white; -fx-padding: 6; }
+.dialog-pane > .header-panel { -fx-background-color: -cor-rosa-claro; }
+.dialog-pane > .header-panel .label { -fx-font-size: 14px; -fx-text-fill: -cor-ameixa; }
+.dialog-pane > .content.label { -fx-font-size: 14px; -fx-padding: 14; }
+.dialog-pane .button-bar .button:default { -fx-background-color: -cor-rosa; -fx-text-fill: white; }

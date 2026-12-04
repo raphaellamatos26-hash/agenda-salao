@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="raiz" styleClass="raiz" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.salao.controller.PrincipalController">
+    <!-- Barra de cima: só aparece na tela estreita (celular ou janela pequena) -->
+    <top>
+        <HBox fx:id="barraCompacta" styleClass="barra-compacta" alignment="CENTER_LEFT" spacing="10"
+              managed="false" visible="false">
+            <Label text="✿" styleClass="logo-icone-compacto"/>
+            <Label text="Agenda do Salão" styleClass="logo-compacto"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <MenuButton fx:id="menuCompacto" text="☰  Menu" styleClass="botao-menu-compacto"/>
+        </HBox>
+    </top>
+    <!-- Menu lateral: tela larga (computador) -->
+    <left>
+        <VBox fx:id="menuLateral" styleClass="menu-lateral" spacing="4">
+            <Label text="✿" styleClass="logo-icone"/>
+            <Label text="Agenda do Salão" styleClass="logo"/>
+            <Label text="Agendamentos e fidelidade" styleClass="logo-sub"/>
+            <Region minHeight="22"/>
+            <ToggleButton fx:id="btnInicio" text="Início" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirInicio"/>
+            <ToggleButton fx:id="btnAgendamentos" text="Agendamentos" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirAgendamentos"/>
+            <ToggleButton fx:id="btnClientes" text="Clientes" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirClientes"/>
+            <ToggleButton fx:id="btnFidelidade" text="Fidelidade" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirFidelidade"/>
+            <ToggleButton fx:id="btnHistorico" text="Histórico" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirHistorico"/>
+            <ToggleButton fx:id="btnServicos" text="Serviços" styleClass="item-menu" maxWidth="Infinity" onAction="#abrirServicos"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Fazer backup agora" styleClass="botao-backup" maxWidth="Infinity" onAction="#fazerBackup"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fx:id="rolagem" fitToWidth="true" fitToHeight="true" styleClass="rolagem">
+            <StackPane fx:id="conteudo" styleClass="conteudo"/>
+        </ScrollPane>
+    </center>
+</BorderPane>

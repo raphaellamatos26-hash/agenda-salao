@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import br.com.salao.util.PainelResponsivo?>
+
+<VBox styleClass="tela" spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.salao.controller.ClientesController">
+    <VBox spacing="2">
+        <Label text="Clientes" styleClass="titulo"/>
+        <Label text="Cadastre, edite ou exclua clientes. Clique em uma cliente da lista para editar." styleClass="subtitulo" wrapText="true"/>
+    </VBox>
+
+    <PainelResponsivo VBox.vgrow="ALWAYS" larguraLateral="350">
+        <VBox styleClass="cartao" spacing="10">
+            <FlowPane hgap="8" vgap="8">
+                <TextField fx:id="txtBusca" promptText="Buscar por nome ou telefone" prefWidth="260"/>
+                <ComboBox fx:id="cmbFiltro" prefWidth="230"/>
+            </FlowPane>
+            <TableView fx:id="tabela" VBox.vgrow="ALWAYS" minHeight="240">
+                <columns>
+                    <TableColumn fx:id="colNome" text="Nome"/>
+                    <TableColumn fx:id="colTelefone" text="Telefone" minWidth="120" maxWidth="150"/>
+                    <TableColumn fx:id="colPontos" text="Pontos" minWidth="60" maxWidth="80"/>
+                    <TableColumn fx:id="colFidelidade" text="Fidelidade" minWidth="140"/>
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            </TableView>
+            <Label fx:id="lblTotal" styleClass="texto-suave"/>
+        </VBox>
+
+        <VBox styleClass="cartao" spacing="10">
+            <Label fx:id="lblModo" text="Nova cliente" styleClass="cartao-titulo"/>
+            <Label text="Nome *" styleClass="rotulo-campo"/>
+            <TextField fx:id="txtNome" promptText="Nome da cliente"/>
+            <Label text="Telefone *" styleClass="rotulo-campo"/>
+            <TextField fx:id="txtTelefone" promptText="(62) 99999-9999"/>
+            <FlowPane hgap="8" vgap="8">
+                <Button text="Salvar" styleClass="botao-primario" onAction="#salvar" defaultButton="true"/>
+                <Button text="Limpar" onAction="#novo"/>
+                <Button text="Excluir" styleClass="botao-perigo" onAction="#excluir"/>
+            </FlowPane>
+            <Separator/>
+            <Label text="Atalhos da cliente selecionada" styleClass="rotulo-campo"/>
+            <FlowPane hgap="8" vgap="8">
+                <Button text="Agendar horário" onAction="#agendar"/>
+                <Button text="Pontos" onAction="#verPontos"/>
+                <Button text="Ver histórico" onAction="#verHistorico"/>
+            </FlowPane>
+            <Label fx:id="lblStatus" styleClass="texto-status" wrapText="true"/>
+        </VBox>
+    </PainelResponsivo>
+</VBox>

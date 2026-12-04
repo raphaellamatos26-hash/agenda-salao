@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+# LGPD: nenhum dado real de cliente vai para o repositório
+dados/
+backups/
+*.mv.db
+*.trace.db
