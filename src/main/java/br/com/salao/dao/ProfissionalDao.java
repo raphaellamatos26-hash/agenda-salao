@@ -13,6 +13,10 @@ public class ProfissionalDao extends AbstractDao<Profissional> {
         return em.createQuery("select p from Profissional p order by p.nome", Profissional.class).getResultList();
     }
 
+    public long contar() {
+        return em.createQuery("select count(p) from Profissional p", Long.class).getSingleResult();
+    }
+
     public boolean existeNome(String nome, Long ignorarId) {
         String jpql = "select count(p) from Profissional p where lower(p.nome) = :nome"
                 + (ignorarId != null ? " and p.id <> :id" : "");

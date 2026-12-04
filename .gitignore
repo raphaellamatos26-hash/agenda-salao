@@ -7,3 +7,5 @@ backups/
 *.mv.db
 *.trace.db
 pacote/
+# nomes reais das profissionais: vao so no pacote instalado
+profissionais.txt

@@ -22,6 +22,7 @@ public class Main extends Application {
         try {
             JpaUtil.iniciar(Pastas.dados());
             CatalogoInicial.semearSeVazio();
+            CatalogoInicial.semearProfissionais();
             tentarBackup();
 
             Parent raiz = new FXMLLoader(getClass().getResource("/view/principal.fxml")).load();
