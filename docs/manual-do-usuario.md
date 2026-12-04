@@ -2,7 +2,7 @@
 
 ## Abrindo o sistema
 
-Dê dois cliques em `iniciar-no-parceiro.bat`. A primeira tela é o **Início**.
+Dê dois cliques em `Abrir Agenda.bat`. A primeira tela é o **Início**.
 
 O menu fica na lateral esquerda. Se a janela estiver pequena, o menu aparece no botão **Menu** no topo.
 

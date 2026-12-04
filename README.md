@@ -58,7 +58,7 @@ Precisa do JDK 21 ou mais novo. O Maven vem junto (`mvnw.cmd`).
 - Desenvolvimento: `mvnw.cmd javafx:run`
 - Gerar o executável: `gerar-executavel.bat` e depois `iniciar.bat`
 - No computador do salão: instale o Java 21 (JRE), copie `agenda-salao-1.0.0.jar` e
-  `iniciar-no-parceiro.bat` para uma pasta e dê dois cliques no `.bat`. Os dados ficam na pasta
+  `Abrir Agenda.bat` para uma pasta e dê dois cliques no `Abrir Agenda.bat`. Os dados ficam na pasta
   `dados` dentro dessa mesma pasta.
 
 Na primeira vez o sistema já cadastra alguns serviços com preço de exemplo. É só ajustar na tela Serviços.
